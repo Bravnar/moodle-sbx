@@ -1,0 +1,30 @@
+
+services:
+  web:
+    container_name: moodlesbx_web
+    build:
+      context: ./docker/php
+    ports:
+      - "8080:80"
+    volumes:
+      - ./workspace/moodle:/var/www/html
+      - ./workspace/moodledata:/var/moodledata
+    restart: unless-stopped
+  db:
+    image: postgres:14.8
+    container_name: moodlesbx_db
+    env_file:
+      - .env
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:latest
+    container_name: moodlesbx_adminer
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
+
+volumes:
+    dbdata:
